@@ -1,47 +1,69 @@
 <!DOCTYPE html>
+
 <html>
     <head>
         <title>Super Trunfo: MEMES</title>
-        <link rel="stylesheet" href="../static/css/style.css">
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="/static/css/style.css">
     </head>
+
     <body>
-        <h1>Super Trunfo: MEMES</h1>
+        <h1>Trunfo de Memes</h1>
+        <p>Olá, {{ usuario }}! <a href="/sair">Sair</a></p>
         <p>
             <a class="botao" href="/pacotinho">Abrir pacotinho</a>
-            <a href="/regras">Ver as regras do jogo</a>
-            <a href="{{url_for('criar')}}">Criar carta</a>
+            <a class="botao" href="/regras">Ver as regras do jogo</a>
+            <a class="botao" href="{{ url_for('criar') }}">Criar uma nova carta</a>
         </p>
-        <p class="subtitulo">memes. Qual carta ganhará o duelo?</p>
+        <p class="subtitulo">
+            Minha coleção de cartas de memes. Passe o mouse sobre uma carta!
+        </p>
 
-    <div style="display: flex; gap: 30px;">
+        <form class="filtro" action="/" method="get">
+            <label for="raridade">Mostrar:</label>
+            <select name="raridade" id="raridade">
+                <option value="todas">Todas</option>
+                <option value="comum">Comum</option>
+                <option value="rara">Rara</option>
+                <option value="epica">Épica</option>
+                <option value="lendaria">Lendária</option>
+            </select>
+            <button type="submit">Filtrar</button>
+        </form>
+
         <!-- A carta vai aqui -->
-        <div class="carta rara">
-            <h2></h2>
-            <img src="../static/images/para nossa alegria.png"
-                alt="Imagem retirada de https://www.myinstants.com/pt/instant/para-nossa-alegria/"
-                width="250">
-            <p class="raridade">Raridade: rara</p>
-            <ul class="atributos">
-                <li>Viralidade: 80</li>
-                <li>Zoeira: 70</li>
-                <li>Nostalgia: 90</li>
-            </ul>
-            <a class="botao" href="/duelo/carta_1">Duelar</a>
+        <div class="colecao">
+            {% for card in cards %}
+            {% if filtro == "todas" or card.raridade == filtro %}
+                <div class="carta {{ card.raridade }}">
+                    <h2><a href="/carta/{{ card.id }}">{{ card.nome }}</a></h2>
+                    <img src="/static/images/{{ card.img }}"
+                    alt="{{ card.nome }}{% if card.fonte() %} (imagem retirada de {{ card.fonte() }}){% endif %}"
+                    width="250">
+
+                    <p class="raridade">
+                    {% if card.raridade == "lendaria" %}
+                        Lendária
+                    {% elif card.raridade == "rara" %}
+                        Rara
+                    {% elif card.raridade == "epica" %}
+                        Épica
+                    {% else %}
+                        Comum
+                    {% endif %}
+                    </p>
+
+                    <ul class="atributos">
+                        <li>Viralidade: {{ card.viralidade }}</li>
+                        <li>Zoeira: {{ card.zoeira }}</li>
+                        <li>Nostalgia: {{ card.nostalgia }}</li>
+                    </ul>
+                    <a class="botao" href="/duelo/{{ card.id }}">Duelar</a>
+                </div>
+            {% endif %}
+            {% endfor %}
         </div>
 
-        <div class="carta comum">
-            <h2>esmiliguido</h2>
-            <img src="../static/images/esmiliguido.png"
-                alt="Imagem retirada de https://www.pngmart.com/files/4/LOL-PNG-Image.png"
-                width="250">
-            <p class="raridade">Raridade: comum</p>
-            <ul class="atributos">
-                <li>Viralidade: 90</li>
-                <li>Zoeira: 60</li>
-                <li>Nostalgia: 60</li>
-            </ul>
-            <a class="botao" href="/duelo/carta_2">Duelar</a>
-        </div>
-    </div>
-</body>
+
+    </body>
 </html>

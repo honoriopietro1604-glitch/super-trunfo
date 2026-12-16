@@ -1,0 +1,18 @@
+{
+    "carta_1": {
+        "nome": "boooo",
+        "img": "para nossa alegria 1.png",
+        "raridade": "lendaria",
+        "viralidade": 80,
+        "zoeira": 70,
+        "nostalgia": 90
+    },
+    "carta_2": {
+        "nome": "esmiliguido",
+        "img": "para nossa alegria.png",
+        "raridade": "comum",
+        "viralidade": 80,
+        "zoeira": 70,
+        "nostalgia": 90
+    }
+}
